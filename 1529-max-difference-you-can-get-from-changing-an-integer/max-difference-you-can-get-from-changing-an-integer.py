@@ -1,0 +1,17 @@
+class Solution:
+    def maxDiff(self, num: int) -> int:
+        s = str(num)
+        max_num = s
+        for ch in s:
+            if ch != "9":
+                max_num = s.replace(ch, "9")
+                break
+        min_num = s
+        if s[0] != "1":
+            min_num = s.replace(s[0], "1")
+        else:
+            for digit in s[1: ]:
+                if digit != "0" and digit != "1":
+                    min_num = s.replace(digit, "0")
+                    break
+        return int(max_num) - int(min_num)
