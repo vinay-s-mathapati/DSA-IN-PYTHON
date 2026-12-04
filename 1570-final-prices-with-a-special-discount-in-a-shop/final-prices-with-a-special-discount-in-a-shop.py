@@ -8,5 +8,6 @@ class Solution:
                     discount = prices[j]
                     break
                 
+            
             res.append(prices[i] - discount)
         return res
